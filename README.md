@@ -1,7 +1,7 @@
 # m₁(ℝ³) < 1/7 — 인증서와 검증기
 
-주장: 단위거리를 피하는 ℝ³의 가측집합의 상밀도는 **0.142531206 이하** (< 1/7). 따라서 χ_m(ℝ³) ≥ 8.
-도함수 항등식을 쓰지 않는 둘째 인증서: 0.142535938 (역시 < 1/7).
+주장: 단위거리를 피하는 ℝ³의 가측집합의 상밀도는 **0.141722637 이하** (< 1/7). 따라서 χ_m(ℝ³) ≥ 8.
+인증서 네 개: 두 스케일 0.141722637, 한 스케일 0.142531206, 도함수 항등식 없이 0.142535938 (셋 다 < 1/7), 창 1개 0.146305042.
 상태: 기계 검증된 인증서. 수학자 검토는 받지 않음. 자세한 설명은 `m3-density-report.md` (한국어), `m3-note-en.md` (English).
 작성일 2026-12-14 (KST). 계산과 문서 작성에 AI Assistant를 사용함.
 
@@ -10,8 +10,9 @@
 필요: Python 3, numpy, python-flint (첫 번째 검증기), mpmath (두 번째 검증기).
 
 ```
-python3 verify_m3.py cert_m3_main.json          # 약 25초:  ... upper density <= 0.142531206 ... smaller than 1/7
-python3 verify_m3_indep.py cert_m3_main.json    # 약 75초:  같은 값, 따로 짠 코드
+python3 verify_m3.py cert_m3_twoscale.json          # 약 45초:  ... upper density <= 0.141722637 ... smaller than 1/7
+python3 verify_m3_indep.py cert_m3_twoscale.json    # 약 65초:  같은 값, 따로 짠 코드
+python3 verify_m3.py cert_m3_main.json              # 약 25초:  0.142531206
 python3 verify_m3.py cert_m3_noderiv.json       # 도함수 항등식 없는 인증서: 0.142535938
 python3 verify_m3.py cert_m3_single.json        # 창 1개짜리 인증서: 0.146305042
 ```
@@ -44,6 +45,7 @@ python3 conv_tm.py <truth-mines의 derivative-certificate.json> t.json && python
 ```
 ./build.sh
 python3 run_cert.py "D:6:0,0,0:6:5+D:6:1,0,0:5:5+D:6:1/2,1/2,1/2:27/4:5" 0.1435 0.02 out.json
+python3 run_cert.py "D:6:0,0,0:6:5+D:6:1,0,0:5:5+D:6:1/2,1/2,1/2:27/4:5+D:14:0,0,0:6:4" 0.1418 0.02 twoscale.json   # 두 스케일, 약 2시간
 python3 run_cert.py "D:6:0,0,0:6:4" 0.1463 0.02 single.json      # 창 1개, 몇 분
 M3_NODERIV=1 python3 run_cert.py "D:6:0,0,0:6:5+D:6:1,0,0:5:5+D:6:1/2,1/2,1/2:27/4:5" 0.1430 0.02 noderiv.json   # 도함수 항등식 없이
 ```
@@ -57,7 +59,7 @@ M3_NODERIV=1 python3 run_cert.py "D:6:0,0,0:6:5+D:6:1,0,0:5:5+D:6:1/2,1/2,1/2:27
 |---|---|
 | `verify_m3.py`, `verify_m3_indep.py` | 검증기 2개 |
 | `mu_check.c`, `dump_window.py` | 1단계의 C 검사 |
-| `cert_m3_main.json`, `cert_m3_noderiv.json`, `cert_m3_single.json` | 인증서 |
+| `cert_m3_twoscale.json`, `cert_m3_main.json`, `cert_m3_noderiv.json`, `cert_m3_single.json` | 인증서 |
 | `m3.py`, `win3.py`, `enum3.c`, `lat3.py`, `mwin.py`, `cuts3.py`, `cert3.py`, `run_cert.py`, `cert_from_pkl.py` | LP 모델과 인증서 추출 |
 | `ipmw.py`, `ipm.py`, `price.c`, `wcols.c`, `build.sh` | 내점법 솔버 |
 | `cuts_pool.json` | 컷 배치 풀 (출처와 라이선스는 파일 안 `source`) |
